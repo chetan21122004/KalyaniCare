@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { AREAS, getAllSocietySlugs } from "@/lib/areas";
+import { AREAS } from "@/lib/areas";
 import { getBlogEntriesForSitemap } from "@/lib/blog";
-import { getAbsoluteSiteUrl, getAllServiceSlugs, services } from "@/lib/services";
+import { getAbsoluteSiteUrl, services } from "@/lib/services";
+
+const SITE_LAST_MODIFIED = new Date("2026-06-26T00:00:00+05:30");
 
 function dedupeValidSitemapEntries(entries: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
   const seen = new Set<string>();
@@ -24,12 +26,10 @@ function dedupeValidSitemapEntries(entries: MetadataRoute.Sitemap): MetadataRout
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: getAbsoluteSiteUrl("/"),
-      lastModified: now,
+      lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -37,40 +37,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePages: MetadataRoute.Sitemap = services.map((s) => ({
     url: getAbsoluteSiteUrl(`/services/${s.slug}`),
-    lastModified: now,
+    lastModified: SITE_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.85,
   }));
 
   const areaPages: MetadataRoute.Sitemap = AREAS.map((area) => ({
     url: getAbsoluteSiteUrl(`/nanny-service-in-${area.slug}`),
-    lastModified: now,
+    lastModified: SITE_LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: area.searchVolumeTier === "high" ? 0.9 : 0.8,
   }));
 
-  const serviceAreaPages: MetadataRoute.Sitemap = [];
-  const serviceSlugs = getAllServiceSlugs();
-  for (const area of AREAS) {
-    for (const serviceSlug of serviceSlugs) {
-      serviceAreaPages.push({
-        url: getAbsoluteSiteUrl(`/${serviceSlug}-in-${area.slug}`),
-        lastModified: now,
-        changeFrequency: "monthly",
-        priority: area.searchVolumeTier === "high" ? 0.85 : 0.75,
-      });
-    }
-  }
+  const blogPages = getBlogEntriesForSitemap(SITE_LAST_MODIFIED);
 
-  const societyPages: MetadataRoute.Sitemap = getAllSocietySlugs().map((slug) => ({
-    url: getAbsoluteSiteUrl(`/nanny-service-in-${slug}`),
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  const blogPages = getBlogEntriesForSitemap(now);
-
-  const combined = [...staticPages, ...servicePages, ...areaPages, ...serviceAreaPages, ...societyPages, ...blogPages];
+  const combined = [...staticPages, ...servicePages, ...areaPages, ...blogPages];
   return dedupeValidSitemapEntries(combined);
 }

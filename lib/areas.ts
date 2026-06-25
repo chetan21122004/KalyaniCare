@@ -1,9 +1,7 @@
 /**
  * Canonical area + society catalog (single source of truth).
- * Drives programmatic SEO pages:
+ * Drives canonical area SEO pages:
  *   /nanny-service-in-[areaSlug]
- *   /[serviceSlug]-in-[areaSlug]
- *   /nanny-service-in-[societySlug]
  */
 
 export type Society = {
@@ -231,22 +229,3 @@ export function getAllAreaSlugs(): string[] {
   return AREAS.map((a) => a.slug);
 }
 
-export function getAllSocieties(): Society[] {
-  return AREAS.flatMap((area) =>
-    area.societies.map((s) => ({ ...s, areaId: area.id })),
-  );
-}
-
-export function getSocietyBySlug(
-  slug: string,
-): (Society & { area: AreaRecord }) | undefined {
-  for (const area of AREAS) {
-    const society = area.societies.find((s) => s.slug === slug);
-    if (society) return { ...society, areaId: area.id, area };
-  }
-  return undefined;
-}
-
-export function getAllSocietySlugs(): string[] {
-  return getAllSocieties().map((s) => s.slug);
-}

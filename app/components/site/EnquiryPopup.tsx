@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ShieldCheck, Send, Loader2, CheckCircle2, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +12,11 @@ export default function EnquiryPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [formState, setFormState] = useState<FormState>("idle");
   const formRef = useRef<HTMLFormElement>(null);
+
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+    setFormState("idle");
+  }, []);
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
@@ -31,13 +36,7 @@ export default function EnquiryPopup() {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]);
-
-  const handleClose = () => {
-    setIsOpen(false);
-    setFormState("idle");
-  };
+  }, [handleClose, isOpen]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
