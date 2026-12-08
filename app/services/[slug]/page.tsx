@@ -14,8 +14,6 @@ import {
   getBusinessPostalAddressJsonLd,
 } from "@/lib/contact";
 import {
-  SCHEMA_AGGREGATE_RATING,
-  SCHEMA_REVIEWS,
   SCHEMA_OPENING_HOURS,
   SCHEMA_PRICE_RANGE,
   SCHEMA_BUSINESS_IMAGE,
@@ -88,7 +86,7 @@ export default async function ServiceDetailPage(props: PageProps) {
   const canonical = getAbsoluteSiteUrl(`/services/${service.slug}`);
   const homeUrl = getAbsoluteSiteUrl("/");
   const whatsappHref = getWhatsAppHrefWithService(service.title);
-  const businessId = `${canonical}#localbusiness`;
+  const businessId = `${homeUrl}#localbusiness`;
   const doodleAsset = doodleBySlug[service.slug] ?? "/assets/doodles/Baby-amico.svg";
   const blobAsset = blobBySlug[service.slug] ?? "/assets/baby_imgs/1.jpg";
 
@@ -100,21 +98,21 @@ export default async function ServiceDetailPage(props: PageProps) {
   const trustHighlights = [
     {
       icon: ShieldCheck,
-      title: "Verified professionals",
+      title: "Screening as part of matching",
       description:
-        "Background-verified candidates shortlisted for your household preferences.",
+        "We review caregiver identity and address details and discuss relevant childcare experience before introductions.",
     },
     {
       icon: Clock3,
-      title: "Fast matching support",
+      title: "Six-hour minimum",
       description:
-        "Most families get relevant options quickly with a guided matching process.",
+        "Regular nanny arrangements start from six hours per day. Timings and duties are agreed before the first working day.",
     },
     {
       icon: MapPin,
       title: `Local to ${AREA_SERVED_LOCALITY}`,
       description:
-        "Location-aware matching helps with reliability, timing, and continuity.",
+        "Caregivers are discussed against your society and schedule within homes in PIN 411057.",
     },
   ];
 
@@ -134,8 +132,6 @@ export default async function ServiceDetailPage(props: PageProps) {
         hasMap: GOOGLE_MAPS_DIRECTIONS_URL,
         openingHours: SCHEMA_OPENING_HOURS,
         priceRange: SCHEMA_PRICE_RANGE,
-        aggregateRating: SCHEMA_AGGREGATE_RATING,
-        review: SCHEMA_REVIEWS,
         areaServed: SCHEMA_AREA_SERVED.map((name) => ({ "@type": "Place", name })),
       },
       {
@@ -145,17 +141,11 @@ export default async function ServiceDetailPage(props: PageProps) {
         serviceType: service.title,
         description: service.metaDescription,
         keywords: service.keywords.join(", "),
-        offers: {
-          "@type": "AggregateOffer",
-          priceCurrency: "INR",
-          priceRange: service.priceRange,
-          availability: "https://schema.org/InStock",
-          url: canonical,
-        },
         provider: { "@id": businessId },
         areaServed: {
-          "@type": "City",
-          name: AREA_SERVED_CITY,
+          "@type": "Place",
+          name: "Residential addresses in Pune PIN 411057",
+          address: { "@type": "PostalAddress", postalCode: "411057", addressLocality: "Pune", addressCountry: "IN" },
         },
         serviceArea: {
           "@type": "Place",
@@ -232,10 +222,10 @@ export default async function ServiceDetailPage(props: PageProps) {
               faqItems: service.faq,
               sideCtaTag: "Ready to book?",
               sideCtaTitle: "Talk to our local matching team",
-              sideCtaDescription: `Share your child's age, timings, and locality in ${AREA_SERVED_LOCALITY} or nearby Pune areas. Indicative pricing: ₹${service.priceRange}.`,
-              primaryCtaLabel: `Book ${service.title}`,
+              sideCtaDescription: `Share your child's age, daily hours, and home address in PIN 411057. Confirm nanny salary, observation-period terms, placement fees, and replacement assistance before starting.`,
+              primaryCtaLabel: "Check nanny availability",
               primaryCtaHref: "/#enquiry",
-              secondaryCtaLabel: "WhatsApp for quick match",
+              secondaryCtaLabel: "Enquire on WhatsApp",
               secondaryCtaHref: whatsappHref,
               relatedHeading: "Nanny coverage by area",
               relatedLinks,

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AREAS } from "@/lib/areas";
 import BlogSection from "@/app/components/site/BlogSection";
 import About from "@/app/components/site/About";
 import Areas from "@/app/components/site/Areas";
@@ -19,15 +20,10 @@ import {
   CONTACT_PHONE_E164,
 } from "@/lib/contact";
 import {
-  AREA_SERVED_CITY,
-  AREA_SERVED_LOCALITY,
   BRAND_NAME,
   getAbsoluteSiteUrl,
 } from "@/lib/services";
 import {
-  getLocalBusinessSchemaBase,
-  SCHEMA_AGGREGATE_RATING,
-  SCHEMA_REVIEWS,
   SCHEMA_OPENING_HOURS,
   SCHEMA_PRICE_RANGE,
   SCHEMA_BUSINESS_IMAGE,
@@ -37,6 +33,11 @@ import {
 const canonical = getAbsoluteSiteUrl("/");
 
 export const metadata: Metadata = {
+  title: {
+    absolute: "Nanny Service in Hinjewadi, Pune | KalyaniCare",
+  },
+  description:
+    "Looking for a nanny at home in Hinjewadi, Pune? KalyaniCare helps families arrange recurring infant and toddler care, with caregiver matching and ongoing placement support.",
   alternates: {
     canonical,
   },
@@ -66,15 +67,14 @@ export default function Home() {
         name: BRAND_NAME,
         url: canonical,
         telephone: CONTACT_PHONE_E164,
-        description: `${BRAND_NAME} connects families in Hinjewadi IT Park and Pune west with background-verified babysitters and nannies for infant care, toddler routines, after-school supervision, and ongoing child care at home.`,
+        description:
+          "KalyaniCare helps families in Hinjewadi and nearby Pune areas arrange home-based nanny care for infants and toddlers, with caregiver matching, a seven-day observation period, and ongoing placement support.",
         image: SCHEMA_BUSINESS_IMAGE,
         address: getBusinessPostalAddressJsonLd(),
         geo: getBusinessGeoJsonLd(),
         hasMap: GOOGLE_MAPS_DIRECTIONS_URL,
         openingHours: SCHEMA_OPENING_HOURS,
         priceRange: SCHEMA_PRICE_RANGE,
-        aggregateRating: SCHEMA_AGGREGATE_RATING,
-        review: SCHEMA_REVIEWS,
         areaServed: SCHEMA_AREA_SERVED.map((name) => ({ "@type": "Place", name })),
       },
     ],
@@ -94,7 +94,7 @@ export default function Home() {
           <Areas />
           <Testimonials />
           <BlogSection />
-          <EnquirySection />
+          <EnquirySection areas={AREAS.map((area) => area.name)} />
           <FinalCTA />
         </main>
         <Footer />

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Clock, RefreshCw, MapPin, Phone, Sparkles as SparklesIcon, Star, ArrowRight } from "lucide-react";
+import { ShieldCheck, Clock, RefreshCw, MapPin, Phone, Sparkles as SparklesIcon, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/app/components/site/WhatsAppIcon";
 import { useMemo, useRef, useState } from "react";
 import { homeSection } from "@/lib/siteNav";
@@ -29,16 +29,15 @@ const MobileHero = () => (
           Hinjewadi · Pune
         </span>
         <span className="inline-flex items-center gap-1 rounded-full border border-accent/35 bg-accent/10 px-2.5 py-1 text-[10px] font-bold text-accent">
-          <Star className="h-3 w-3 fill-accent" /> 4.9
+          6 hr min / day
         </span>
       </div>
 
       {/* Headline - background video/image already provides the visual */}
       <div className="mt-6 rounded-3xl border border-white/12 bg-white/[0.04] px-4 py-5 backdrop-blur-sm">
         <p className="font-display text-white text-2xl font-bold leading-tight">
-          Trusted Nannies for{" "}
-          <span className="text-accent">Hinjewadi</span>{" "}
-          families
+          Home Nanny Services in{" "}
+          <span className="text-accent">Hinjewadi</span>, Pune
         </p>
         <div className="mt-3 flex items-center gap-1.5">
           <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-dark/50 px-2.5 py-1 backdrop-blur-sm">
@@ -50,9 +49,9 @@ const MobileHero = () => (
 
       {/* Subcopy */}
       <p className="mt-4 text-[13.5px] leading-relaxed text-white/70">
-        A network of{" "}
-        <span className="font-semibold text-white">verified babysitters and nannies</span>
-        {" "}- matched to your child-care routine.
+        Recurring{" "}
+        <span className="font-semibold text-white">infant and toddler care at home</span>
+        {" "}- with caregiver matching and placement support.
       </p>
 
       {/* CTA row */}
@@ -63,7 +62,7 @@ const MobileHero = () => (
           onClick={openEnquiryPopup}
         >
           <SparklesIcon className="h-4 w-4" />
-          Get Instant Match
+          Check Nanny Availability
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Button>
         <Button
@@ -81,9 +80,9 @@ const MobileHero = () => (
       {/* Meta strip */}
       <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.03] py-3 text-center">
         {[
-          { icon: ShieldCheck, label: "Verified" },
-          { icon: Clock, label: "Fast Match" },
-          { icon: RefreshCw, label: "Replacement" },
+          { icon: ShieldCheck, label: "Screened" },
+          { icon: Clock, label: "6 hr min" },
+          { icon: RefreshCw, label: "Support" },
         ].map(({ icon: Icon, label }) => (
           <div key={label} className="flex flex-col items-center gap-1 px-2">
             <Icon className="h-4 w-4 text-accent" aria-hidden />
@@ -98,7 +97,7 @@ const MobileHero = () => (
       <p className="mt-5 text-center text-[11px] font-medium tracking-wide text-white/45">
         <span className="text-white/70">Areas</span>
         <span className="mx-2 text-white/25">·</span>
-        Wakad · Baner · Marunji · Phase 1-3 · Megapolis
+        PIN 411057 · Wakad · Marunji · Maan · Hinjewadi
       </p>
     </div>
   </div>
@@ -198,9 +197,7 @@ const Hero = () => {
       <div className="absolute bottom-1/4 -right-20 h-80 w-80 rounded-full bg-primary-glow/25 blur-[120px] animate-glow-pulse pointer-events-none" aria-hidden style={{ animationDelay: "1.5s" }} />
 
       <div className="container relative z-10 mx-auto px-4 md:px-6">
-        <h1 className="sr-only">
-          Trusted babysitter and nanny services in Hinjewadi, Pune for infant, toddler, and after-school care
-        </h1>
+        <h1 className="sr-only">Home Nanny Services in Hinjewadi, Pune</h1>
 
         {/* Desktop / tablet layout (md+) */}
         <div className="hidden md:block">
@@ -216,29 +213,27 @@ const Hero = () => {
                 <MapPin className="h-3.5 w-3.5 text-accent" />
                 <span>Serving Hinjewadi IT Park, Pune</span>
                 <span className="mx-1 h-3 w-px bg-white/20" />
-                <span className="flex items-center gap-1 text-accent">
-                  <Star className="h-3 w-3 fill-accent" /> 4.9
-                </span>
+                <span className="text-accent font-semibold">6 hr min / day</span>
               </div>
 
               {/* Headline */}
               <p className="mx-auto mt-6 max-w-[18ch] font-display text-3xl font-semibold leading-[1.08] tracking-[-0.015em] text-white sm:text-4xl lg:mx-0 lg:text-[3.2rem]">
-                <span className="block text-white/85">Trusted Nannies for</span>
+                <span className="block text-white/85">Home Nanny Services in</span>
                 <span className="mt-1 block font-extrabold text-white">
-            <span className="text-accent">Hinjewadi families</span>
+                  <span className="text-accent">Hinjewadi, Pune</span>
                 </span>
               </p>
 
               <p className="mt-5 text-base md:text-lg text-white/80 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Tap into a network of{" "}
-                <span className="font-bold text-accent">background-verified child caregivers</span>{" "}
-                for infants, toddlers and after-school supervision - matched to your family routine.
+                KalyaniCare helps families arrange{" "}
+                <span className="font-bold text-accent">home-based nanny care</span>{" "}
+                for infants and toddlers—with matching, a seven-day observation period, and ongoing placement support.
               </p>
 
               {/* CTAs */}
               <div id="book" className="mt-6 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <Button variant="hero" size="xl" className="group" onClick={openEnquiryPopup}>
-                  <SparklesIcon className="h-4 w-4" /> Book Nanny in Hinjewadi
+                  <SparklesIcon className="h-4 w-4" /> Check Nanny Availability
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Button>
                 <Button variant="glass" size="xl" asChild>
@@ -251,9 +246,9 @@ const Hero = () => {
               {/* Trust highlights */}
               <ul className="mt-10 mx-auto lg:mx-0 max-w-xl lg:max-w-2xl space-y-3 sm:flex sm:flex-row sm:items-stretch sm:gap-3 sm:space-y-0 list-none">
                 {[
-                  { icon: ShieldCheck, title: "Verified", detail: "ID & address screened" },
-                  { icon: Clock, title: "Fast match", detail: "Often same day · local network" },
-                  { icon: RefreshCw, title: "Replacement", detail: "24–48 hrs if needed" },
+                  { icon: ShieldCheck, title: "Screening", detail: "ID, address & experience reviewed" },
+                  { icon: Clock, title: "6 hr minimum", detail: "Regular daily bookings from 6 hrs/day" },
+                  { icon: RefreshCw, title: "Replacement", detail: "Subject to availability & fit" },
                 ].map(({ icon: Icon, title, detail }) => (
                   <li
                     key={title}
@@ -272,7 +267,7 @@ const Hero = () => {
 
               {/* Areas served */}
               <p className="mt-6 text-xs font-medium text-white/50 tracking-wide">
-                <span className="text-white/70">Areas:</span> Wakad · Bhumkar Chowk · Baner · Marunji · Phase 1-3 · Megapolis
+                <span className="text-white/70">Areas:</span> PIN 411057 · Wakad · Marunji · Maan · Hinjewadi
               </p>
             </div>
 
@@ -325,14 +320,13 @@ const Hero = () => {
                   </div>
                 </div>
 
-                {/* Rating badge */}
                 <div className="hidden md:flex absolute -right-2 top-8 items-center gap-2 rounded-2xl glass-strong border border-white/15 px-3 py-2 shadow-elevated animate-float" style={{ animationDelay: "1.6s" }}>
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20 text-accent">
-                    <Star className="h-4 w-4 fill-accent" />
+                    <Clock className="h-4 w-4" />
                   </div>
                   <div className="text-left">
-                    <div className="text-[11px] text-white/60 leading-none">Rated</div>
-                    <div className="text-sm font-bold text-white leading-tight">4.9 / 5</div>
+                    <div className="text-[11px] text-white/60 leading-none">Regular booking</div>
+                    <div className="text-sm font-bold text-white leading-tight">From 6 hrs/day</div>
                   </div>
                 </div>
               </div>

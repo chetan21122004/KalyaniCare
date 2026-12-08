@@ -4,10 +4,10 @@ const babyDoodle = "/assets/doodles/Baby-amico.svg";
 
 
 const steps = [
-  { icon: MessageSquare, title: "Share Requirement", desc: "Tell us what you need via WhatsApp or call." },
-  { icon: UserSearch, title: "Get Matched", desc: "We shortlist available babysitters and nannies near your location." },
-  { icon: CheckCircle2, title: "Choose & Confirm", desc: "Pick the right fit and start service quickly." },
-  { icon: Headphones, title: "Ongoing Support", desc: "We're here for replacements & assistance anytime." },
+  { icon: MessageSquare, title: "Share requirement", desc: "Tell us your locality, child's age, daily hours, and care routine." },
+  { icon: UserSearch, title: "Review profiles", desc: "We discuss suitable caregiver options against your requirements." },
+  { icon: CheckCircle2, title: "Start & observe", desc: "The first working day begins the seven-day observation period." },
+  { icon: Headphones, title: "Ongoing support", desc: "Follow-ups and replacement assistance under agreed terms—subject to availability." },
 ];
 
 const MobileProcess = () => (
@@ -63,7 +63,7 @@ const Process = () => {
             <h2 className="mt-4 font-display text-3xl md:text-5xl font-extrabold text-dark-foreground text-balance">
               Simple & <span className="text-accent">quick</span> process
             </h2>
-            <p className="mt-4 text-lg text-dark-muted max-w-xl mx-auto md:mx-0">From enquiry to confirmed nanny match -usually within a day.</p>
+            <p className="mt-4 text-lg text-dark-muted max-w-xl mx-auto md:mx-0">From enquiry to a confirmed placement—with duties, salary, and observation terms agreed in advance.</p>
           </div>
           <div className="hidden md:flex justify-end">
             <img src={babyDoodle} alt="Illustration of nanny and baby care - KalyaniCare Pune" className="w-56 lg:w-72 object-contain drop-shadow-xl animate-float" />

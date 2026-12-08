@@ -34,7 +34,7 @@ export {
 
 export const BRAND_NAME = "KalyaniCare Nanny Services";
 export const AREA_SERVED_CITY = "Pune";
-export const AREA_SERVED_LOCALITY = "Hinjewadi IT Park";
+export const AREA_SERVED_LOCALITY = "Pune 411057";
 
 export function getAbsoluteSiteUrl(path = ""): string {
   const pathname = path.startsWith("/") ? path : path ? `/${path}` : "";
@@ -42,8 +42,7 @@ export function getAbsoluteSiteUrl(path = ""): string {
   const baseCandidate =
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
-    "http://localhost:3000";
+    "https://www.kalyanicare.com";
 
   const trimmed = baseCandidate.trim();
   const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -52,7 +51,7 @@ export function getAbsoluteSiteUrl(path = ""): string {
     const originUrl = new URL(withScheme);
     return `${originUrl.origin}${pathname}`;
   } catch {
-    return `http://localhost:3000${pathname}`;
+    return `https://www.kalyanicare.com${pathname}`;
   }
 }
 
@@ -67,25 +66,25 @@ export const services: readonly ServiceRecord[] = [
     title: "Babysitter & Nanny",
     tag: "Our Service",
     points: [
-      "One trusted service - babysitter and nanny care for your child at home",
-      "Flexible timing for part-day, full-day, or recurring care",
-      "Background-verified caregivers with trial and replacement support",
+      "Home-based nanny care for infants and toddlers at your home",
+      "Recurring daily care from a 6-hour minimum booking",
+      "Caregiver matching, seven-day observation period, and ongoing placement support",
     ],
-    mobileSummary: "Verified babysitter and nanny care for your child at home.",
-    headline: "Trusted Babysitter & Nanny Services in Hinjewadi, Wakad & Baner",
-    metaTitle:
-      "Babysitter & Nanny Services in Hinjewadi Pune | KalyaniCare Nanny Services",
+    mobileSummary:
+      "Home nanny placements for infants and toddlers in Hinjewadi and nearby Pune areas within PIN 411057.",
+    headline: "Home Nanny Services in Hinjewadi, Pune",
+    metaTitle: "Nanny Service in Hinjewadi, Pune | KalyaniCare",
     metaDescription:
-      "Hire trusted babysitters and nannies in Hinjewadi, Wakad, Baner, Megapolis, Marunji, and Pune west. Infant care, toddler care, after-school supervision, ayah-style support, trials, and replacement assistance.",
+      "Looking for a nanny at home in Hinjewadi, Pune? KalyaniCare helps families arrange recurring infant and toddler care, with caregiver matching and ongoing placement support.",
     longDescription:
-      "KalyaniCare Nanny Services helps Pune west families find reliable babysitters and nannies for safe child care at home. We focus only on child-focused support: infant routines, feeding support, diapering, nap windows, supervised play, toddler engagement, school-bus handovers, after-school supervision, and calm support while parents work.\n\nFamilies can ask for a few hours of babysitting, a regular daytime nanny, or ayah-style care for infants and young children. We shortlist background-verified profiles, align language and timing preferences, support a trial before commitment, and help with replacements when schedules or fit change.",
+      "KalyaniCare helps families in Hinjewadi and nearby Pune areas arrange home-based nanny care for infants and toddlers, with caregiver matching, a seven-day observation period, and ongoing placement support.\n\nWe coordinate placements at your home—not a daycare centre. Before suggesting a caregiver, we discuss your child's age, daily schedule, feeding and nap routine, language preferences, required hours, and any special instructions. The regular minimum booking is six hours per day.\n\nWe review caregiver identity and address details and discuss relevant childcare experience as part of our matching process. Duties are child-focused and agreed in writing before the first working day. Replacement assistance is available when a placement cannot continue, subject to caregiver availability and suitability.",
     keywords: [
       "babysitter Hinjewadi",
       "nanny Hinjewadi",
       "babysitter Wakad",
       "nanny Wakad",
-      "babysitter Baner",
-      "nanny Baner",
+      "babysitter Maan 411057",
+      "nanny Marunji 411057",
       "babysitter Pune",
       "nanny Pune",
       "baby sitter near me Pune",
@@ -110,36 +109,36 @@ export const services: readonly ServiceRecord[] = [
     relatedSearches: [
       "babysitter in Hinjewadi",
       "nanny in Wakad",
-      "infant care in Baner",
+      "infant care in 411057",
       "ayah for baby in Pune",
     ],
-    priceRange: "6,000 – 18,000/month",
+    priceRange: "From ₹12,000/month nanny salary (6 hrs/day, one child)",
     searchIntent: "mixed",
     faq: [
       {
-        question: "What ages do KalyaniCare babysitters and nannies support?",
+        question: "What ages do you support?",
         answer:
-          "We support newborns, infants, toddlers, preschoolers, and school-age children. Duties are matched to your child's age, routine, feeding needs, nap schedule, and supervision requirements.",
+          "We focus on home-based care for infants and toddlers. Duties are matched to your child's age, routine, feeding needs, nap schedule, and supervision requirements.",
       },
       {
-        question: "Can I hire a nanny for only a few hours a day?",
+        question: "What is the minimum daily booking?",
         answer:
-          "Yes. Families can request part-day babysitting, daytime nanny shifts, after-school coverage, or longer recurring care depending on availability in their area.",
+          "The regular minimum booking is six hours per day. Families can discuss 6-, 8-, 10-, or 12-hour schedules based on caregiver availability and your requirements.",
       },
       {
-        question: "Are nanny profiles background verified?",
+        question: "How is the nanny's monthly salary calculated?",
         answer:
-          "Yes. We prioritize background-verified caregivers and document key preferences before introducing profiles for trial or onboarding.",
+          "The monthly salary depends on daily working hours and whether care is for one child or twins (for example, one child at 6 hours per day is calculated as 6 × ₹2,000 per month). The family pays the nanny directly. Exact salary and applicable rate are explained before you confirm a placement.",
       },
       {
-        question: "Can the nanny help with light child-related tasks?",
+        question: "What happens during the seven-day observation period?",
         answer:
-          "Yes, child-adjacent tasks like feeding prep, bottle cleaning, toy tidying, school-bag handovers, and child laundry can be discussed. General housekeeping is not the focus of this service.",
+          "The seven-calendar-day observation period begins on the caregiver's first working day. The family pays the caregiver directly for all days worked. If the family confirms in writing after the observation period that it wishes to continue, the one-time placement fee becomes payable under the agreed terms.",
       },
       {
-        question: "Do you offer trial and replacement support?",
+        question: "Can you guarantee a replacement within 24 or 48 hours?",
         answer:
-          "Yes. A short trial helps the child, parents, and caregiver align. If availability or fit changes, KalyaniCare helps with replacement options as quickly as possible.",
+          "No fixed replacement time is guaranteed. If a placement cannot continue, KalyaniCare can assist with finding another suitable caregiver, subject to availability and suitability.",
       },
     ],
   },

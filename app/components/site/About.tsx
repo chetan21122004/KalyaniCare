@@ -7,16 +7,16 @@ const baby2 = "/assets/baby_imgs/2.jpg";
 const baby3 = "/assets/baby_imgs/3.jpg";
 
 const stats = [
-  { icon: Users, num: "Focused", label: "Nanny network" },
-  { icon: MapPin, num: "8", label: "Areas covered" },
-  { icon: Heart, num: "24-48h", label: "Replacement time" },
-  { icon: CheckCircle2, num: "100%", label: "Local matching" },
+  { icon: Users, num: "Home", label: "Nanny placements" },
+  { icon: MapPin, num: "411057", label: "Service PIN" },
+  { icon: Heart, num: "7 days", label: "Observation period" },
+  { icon: CheckCircle2, num: "6 hrs", label: "Daily minimum" },
 ];
 
 const promises = [
-  "Background-verified, locally-known caregivers",
-  "One real human you can call - no chatbots",
-  "We stay involved long after day one",
+  "Identity and address details reviewed as part of matching",
+  "One real human you can call—no chatbots",
+  "Ongoing placement coordination after day one",
 ];
 
 const About = () => {
@@ -43,9 +43,9 @@ const About = () => {
               Your local nanny care partner in <span className="text-primary">Hinjewadi</span>
             </h2>
             <p className="mt-6 text-lg text-foreground/75 leading-relaxed max-w-xl">
-              Built on a strong local network, KalyaniCare connects families in Hinjewadi with trusted,
-              experienced babysitters and nannies - managed with a personal touch, focused on{" "}
-              <span className="font-bold text-primary-deep">reliability, quick response, and long-term trust</span>.
+              KalyaniCare helps families in Hinjewadi arrange home-based nanny care for infants and toddlers—with{" "}
+              <span className="font-bold text-primary-deep">caregiver matching, clear policies, and ongoing support</span>.
+              We coordinate placements at your home; we do not operate a daycare centre.
             </p>
 
             {/* Promise list */}

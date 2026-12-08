@@ -12,9 +12,9 @@ const logo = "/assets/logo_only.png";
 const logotext = "/assets/logo_text.png";
 
 const links = [
-  { label: "Nanny Care", href: homeSection("services") },
+  { label: "Nanny Care", href: "/nanny-care" },
   { label: "How it works", href: homeSection("process") },
-  { label: "Areas", href: homeSection("areas") },
+  { label: "Areas", href: "/areas/411057" },
   { label: "About", href: homeSection("about") },
   { label: "Blog", href: "/blog" },
 ] as const;

@@ -13,7 +13,7 @@ const canonical = getAbsoluteSiteUrl("/blog");
 export const metadata: Metadata = {
   title: "Babysitter & Nanny Care Tips",
   description:
-    "Expert articles on hiring verified babysitters and nannies across Hinjewadi IT Park, Wakad, Baner, and Pune west.",
+    "Expert articles on hiring verified babysitters and nannies across Hinjewadi IT Park, Wakad, Maan, and Pune 411057.",
   keywords: [
     "babysitter tips Pune",
     "hire nanny Hinjewadi",
@@ -103,7 +103,7 @@ export default function BlogIndexPage() {
               </h1>
               <p className="mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-foreground/75">
                 Actionable guides on budgeting, verifying caregivers, and choosing the right child-care support near
-                Hinjewadi IT Park, Wakad, Baner, and nearby Pune communities.
+                Hinjewadi IT Park, Wakad, Maan, and homes within PIN 411057.
               </p>
             </div>
           </div>

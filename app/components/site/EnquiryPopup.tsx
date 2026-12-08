@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ShieldCheck, Send, Loader2, CheckCircle2, Baby } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackLeadEvent } from "@/lib/lead-events";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqereyl";
 
@@ -41,15 +42,24 @@ export default function EnquiryPopup() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (formState === "submitting") return;
+    const payload = new FormData(e.currentTarget);
+    if (String(payload.get("postal_code")).trim() !== "411057") {
+      const pin = e.currentTarget.elements.namedItem("postal_code") as HTMLInputElement;
+      pin.setCustomValidity("Our service area is PIN 411057 only.");
+      pin.reportValidity();
+      return;
+    }
+    payload.set("source_page", window.location.pathname);
     setFormState("submitting");
 
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        body: new FormData(e.currentTarget),
+        body: payload,
         headers: { Accept: "application/json" },
       });
       if (res.ok) {
+        trackLeadEvent("generate_lead", "form", "popup");
         setFormState("success");
         formRef.current?.reset();
         // Auto-close after 3 s on success
@@ -74,7 +84,7 @@ export default function EnquiryPopup() {
       aria-label="Book a nanny - enquiry form"
     >
       {/* Panel */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl bg-background shadow-elevated border border-border animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-3xl bg-background shadow-elevated border border-border animate-in fade-in zoom-in-95 duration-200">
 
         {/* Brand banner */}
         <div className="relative bg-gradient-brand px-6 pt-6 pb-5">
@@ -155,12 +165,20 @@ export default function EnquiryPopup() {
                   id="kcp-area"
                   name="area"
                   type="text"
-                  placeholder="Hinjewadi, Wakad, Baner…"
+                  placeholder="Society or building in PIN 411057"
                   className="w-full rounded-xl border border-border bg-muted/40 px-4 py-2.5 text-sm font-medium text-foreground placeholder:text-foreground/40 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
               </div>
 
               {/* Error */}
+              <div>
+                <label htmlFor="kcp-pin" className="mb-1.5 block text-sm font-medium">Home PIN code</label>
+                <input id="kcp-pin" name="postal_code" required pattern="[0-9]{6}" maxLength={6} inputMode="numeric" autoComplete="postal-code" placeholder="411057" onInput={(event) => event.currentTarget.setCustomValidity("")} className="w-full rounded-md border border-border px-3 py-2 text-base" />
+              </div>
+              <div>
+                <label htmlFor="kcp-routine" className="mb-1.5 block text-sm font-medium">Child&apos;s age and care hours</label>
+                <input id="kcp-routine" name="care_requirement" required maxLength={200} placeholder="e.g. 2 years, Mon-Fri 9 am to 5 pm" className="w-full rounded-md border border-border px-3 py-2 text-base" />
+              </div>
               {formState === "error" && (
                 <p className="text-xs text-red-600 bg-red-50 rounded-xl px-3 py-2">
                   Something went wrong. Please try again or WhatsApp us directly.

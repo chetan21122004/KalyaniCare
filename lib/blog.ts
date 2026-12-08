@@ -40,13 +40,13 @@ const posts: BlogPost[] = [
       "Compare short babysitting visits, regular daytime nannies, and ayah-style child care so you can brief KalyaniCare clearly.",
     metaTitle: "Babysitter vs Nanny vs Ayah in Pune | KalyaniCare Nanny Services",
     metaDescription:
-      "Plain-English guide to choosing between babysitter, nanny, and ayah-style child care in Hinjewadi, Wakad, Baner, and Pune west.",
+      "Plain-English guide to choosing between babysitter, nanny, and ayah-style child care in Hinjewadi, Wakad, Maan, and Pune 411057.",
     keywords: [
       "babysitter vs nanny Pune",
       "ayah babysitter Pune",
       "nanny Hinjewadi",
       "daytime nanny Wakad",
-      "infant caregiver Baner",
+      "infant caregiver Maan",
     ],
     publishedAt: "2026-04-08",
     updatedAt: "2026-06-08",
@@ -58,7 +58,7 @@ const posts: BlogPost[] = [
       alt: "Calm Pune home backdrop representing babysitter and nanny care",
     },
     relatedServiceSlugs: ["babysitting"],
-    relatedAreaSlugs: ["hinjewadi-phase-2", "wakad", "baner"],
+    relatedAreaSlugs: ["hinjewadi-phase-2", "wakad", "maan"],
     sections: [
       {
         heading: "Different names, different expectations",
@@ -102,7 +102,7 @@ const posts: BlogPost[] = [
       "Practical questions for safety, routines, timing, references, society gate rules, and trial days before confirming a babysitter.",
     metaTitle: "Babysitter Interview Checklist Pune | Hinjewadi & Wakad | KalyaniCare",
     metaDescription:
-      "Use this checklist before hiring a babysitter or nanny in Hinjewadi, Wakad, Megapolis, Baner, and Pune west.",
+      "Use this checklist before hiring a babysitter or nanny in Hinjewadi, Wakad, Megapolis, Maan, and Pune 411057.",
     keywords: [
       "babysitter interview questions Pune",
       "hire babysitter Hinjewadi checklist",
@@ -160,21 +160,21 @@ const posts: BlogPost[] = [
     slug: "babysitter-cost-pune-hinjewadi-wakad-2026",
     title: "How Much Does a Babysitter or Daytime Nanny Cost in Pune?",
     excerpt:
-      "Understand what affects nanny and babysitter pricing around Hinjewadi, Wakad, Baner, Megapolis, and Pune west.",
-    metaTitle: "Babysitter & Nanny Cost in Pune | Hinjewadi, Wakad & Baner | KalyaniCare",
+      "Understand what affects nanny and babysitter pricing around Hinjewadi, Wakad, Maan, Megapolis, and Pune 411057.",
+    metaTitle: "Babysitter & Nanny Cost in Pune | Hinjewadi, Wakad & Maan | KalyaniCare",
     metaDescription:
-      "Guide to babysitter and daytime nanny costs in Pune west, including timing, child age, duties, society access, and replacement support.",
+      "Guide to babysitter and daytime nanny costs in Pune 411057, including timing, child age, duties, society access, and replacement support.",
     keywords: [
       "babysitter cost Pune",
       "nanny salary Hinjewadi",
       "daytime nanny rates Wakad",
-      "babysitting charges Baner",
+      "babysitting charges Maan",
     ],
     publishedAt: "2026-05-12",
     updatedAt: "2026-06-08",
     readingTimeMinutes: 7,
     category: "Pricing",
-    tags: ["babysitting", "salary", "Pune west"],
+    tags: ["babysitting", "salary", "Pune 411057"],
     coverImage: {
       src: "/assets/blobs/254596558522.jpg",
       alt: "Family budgeting context for Pune babysitter and nanny monthly costs",

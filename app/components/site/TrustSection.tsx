@@ -4,17 +4,17 @@ const babyImg = "/assets/baby_imgs/4.jpg";
 
 
 const items = [
-  { icon: Users, num: "Focused", title: "Nanny Network", desc: "A child-care focused network built for Hinjewadi IT Park families." },
-  { icon: TrendingUp, num: "Weekly", title: "Growing Supply", desc: "New verified babysitters and nannies are added regularly." },
-  { icon: Repeat, num: "24-48h", title: "Quick Replacement", desc: "Backup caregiver options arranged quickly when availability changes." },
-  { icon: Heart, num: "100%", title: "Local Matching", desc: "Caregivers matched nearby for better reliability and punctuality." },
+  { icon: Users, num: "At home", title: "Nanny placements", desc: "Recurring infant and toddler care arranged at your home—not a daycare centre." },
+  { icon: TrendingUp, num: "6 hrs+", title: "Daily minimum", desc: "Regular bookings start from six hours per day; longer shifts by agreement." },
+  { icon: Repeat, num: "Subject to fit", title: "Replacement help", desc: "If a placement cannot continue, we assist with another suitable caregiver when available." },
+  { icon: Heart, num: "411057", title: "Local matching", desc: "Caregivers discussed against your society, schedule, and duties within PIN 411057." },
 ];
 
 const mobileShortDesc: Record<string, string> = {
-  "Nanny Network": "Child-care network built for Hinjewadi families.",
-  "Growing Supply": "New verified caregivers added regularly.",
-  "Quick Replacement": "Backup arranged within 24-48 hours.",
-  "Local Matching": "Caregivers near your home.",
+  "Nanny placements": "Care at your home for infants and toddlers.",
+  "Daily minimum": "Regular care from six hours per day.",
+  "Replacement help": "Assistance subject to availability.",
+  "Local matching": "Matched to your locality and routine.",
 };
 
 const MobileTrust = () => (

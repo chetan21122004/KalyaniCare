@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { BusinessMap } from "@/app/components/site/BusinessMap";
 import { WhatsAppIcon } from "@/app/components/site/WhatsAppIcon";
+import { trackLeadEvent } from "@/lib/lead-events";
 import {
   CONTACT_PHONE_DISPLAY_IN,
   CONTACT_PHONE_E164,
@@ -28,29 +29,20 @@ import {
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqereyl";
 
-const AREAS = [
-  "Hinjewadi Phase 1",
-  "Hinjewadi Phase 2",
-  "Hinjewadi Phase 3",
-  "Megapolis",
-  "Wakad",
-  "Bhumkar Chowk",
-  "Baner",
-  "Marunji",
-  "Other",
-];
 
 const initialState = {
   name: "",
   phone: "",
   area: "",
+  postalCode: "",
+  childAge: "",
   budget: "",
   startTime: "",
   endTime: "",
   message: "",
 };
 
-const EnquirySection = () => {
+const EnquirySection = ({ areas }: { areas: string[] }) => {
   const [form, setForm] = useState(initialState);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -62,6 +54,7 @@ const EnquirySection = () => {
 
   const validate = () => {
     if (!form.name.trim()) return "Please enter your name.";
+    if (form.postalCode.trim() !== "411057") return "Our service area is PIN 411057. Please check your home address.";
     const phoneDigits = form.phone.replace(/\D/g, "");
     if (phoneDigits.length < 10) return "Please enter a valid phone number.";
     return null;
@@ -87,6 +80,9 @@ const EnquirySection = () => {
           name: form.name,
           phone: form.phone,
           area: form.area,
+          postal_code: form.postalCode,
+          child_age: form.childAge,
+          source_page: window.location.pathname,
           budget: form.budget,
           start_time: form.startTime,
           end_time: form.endTime,
@@ -104,6 +100,7 @@ const EnquirySection = () => {
       }
 
       setSubmitted(true);
+      trackLeadEvent("generate_lead", "form", "homepage");
       setForm(initialState);
       toast.success("Enquiry sent! We'll reach out shortly.");
     } catch (err) {
@@ -165,8 +162,8 @@ const EnquirySection = () => {
               <ul className="mt-5 md:mt-7 space-y-3.5 md:space-y-4">
                 {[
                   "Real human matching, not an automated app",
-                  "Background-verified babysitters near your locality",
-                  "Replacement caregiver support within 24-48 hours",
+                  "Identity and address details reviewed as part of matching",
+                  "Replacement assistance when a placement cannot continue, subject to availability",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3 text-sm text-dark-foreground/90">
                     <span className="mt-0.5 grid h-5 w-5 md:h-6 md:w-6 shrink-0 place-items-center rounded-full bg-accent/15 text-accent">
@@ -300,7 +297,7 @@ const EnquirySection = () => {
                       className="flex h-11 md:h-12 w-full rounded-md border border-input bg-background pl-10 pr-3 py-2 text-sm appearance-none ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       <option value="">Select area</option>
-                      {AREAS.map((a) => (
+                      {[...areas, "Another society in 411057"].map((a) => (
                         <option key={a} value={a}>
                           {a}
                         </option>
@@ -310,6 +307,10 @@ const EnquirySection = () => {
                 </div>
 
                 <div className="space-y-2">
+                  <Label htmlFor="enq-pin" className="text-primary-deep">Home PIN code</Label>
+                  <Input id="enq-pin" name="postal_code" required inputMode="numeric" autoComplete="postal-code" pattern="[0-9]{6}" maxLength={6} placeholder="411057" value={form.postalCode} onChange={handleChange("postalCode")} />
+                  <Label htmlFor="enq-child-age" className="text-primary-deep">Child&apos;s age</Label>
+                  <Input id="enq-child-age" name="child_age" required maxLength={80} placeholder="e.g. 18 months" value={form.childAge} onChange={handleChange("childAge")} />
                   <Label htmlFor="enq-budget" className="text-primary-deep">
                     Budget
                   </Label>

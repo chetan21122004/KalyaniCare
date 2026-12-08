@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   Clock,
   RefreshCw,
-  Star,
   CheckCircle2,
   Sparkles,
   MapPin,
@@ -32,12 +31,6 @@ const iconByKey: Record<ServiceIconKey, LucideIcon> = {
 const service = services[0];
 const Icon = iconByKey[service.iconKey];
 const detailHref = `/services/${service.slug}`;
-
-const featurePillars = [
-  { icon: ShieldCheck, label: "Background Verified", desc: "ID & address screened before placement" },
-  { icon: Clock, label: "Fast Match", desc: "Same-day options from our local network" },
-  { icon: RefreshCw, label: "Replacement Support", desc: "New caregiver arranged in 24–48 hrs" },
-];
 
 const MobileServices = () => (
   <div className="md:hidden">
@@ -64,9 +57,8 @@ const MobileServices = () => (
         ))}
       </ul>
 
-      {/* Price badge */}
       <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-[11px] font-bold text-primary-deep">
-        ₹{service.priceRange}
+        {service.priceRange}
       </div>
 
       {/* CTA */}
@@ -84,12 +76,12 @@ const MobileServices = () => (
         <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
         <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end">
           <div className="flex items-center gap-1.5 rounded-xl bg-white/90 px-2.5 py-1 text-[11px] font-bold text-primary-deep">
-            <Star className="h-3 w-3 fill-accent text-accent" />
-            4.9 Rating
+            <Clock className="h-3 w-3 text-accent" />
+            6 hr minimum
           </div>
           <div className="flex items-center gap-1.5 rounded-xl bg-primary px-2.5 py-1 text-[11px] font-bold text-white">
             <ShieldCheck className="h-3 w-3" />
-            Verified
+            At home
           </div>
         </div>
       </div>
@@ -101,7 +93,7 @@ const MobileServices = () => (
       <Button variant="hero" asChild className="h-12 w-full rounded-xl text-[13px] font-bold">
         <EnquiryTrigger>
           <ShieldCheck className="h-4 w-4" />
-          Get Nanny Match
+          Check Nanny Availability
           <ArrowRight className="h-4 w-4" />
         </EnquiryTrigger>
       </Button>
@@ -155,7 +147,7 @@ const Services = () => {
               </h2>
 
               <p className="mt-5 text-lg text-foreground/70 leading-relaxed max-w-lg">
-                One service for families in Hinjewadi, Wakad, and Baner - babysitter and nanny care, matched to your routine.
+                Home-based nanny placements for infants and toddlers in Hinjewadi and nearby Pune areas within PIN 411057.
               </p>
 
               {/* Service points */}
@@ -173,8 +165,8 @@ const Services = () => {
               {/* Pricing badge */}
               <div className="mt-8 inline-flex items-center gap-2 rounded-2xl border border-secondary bg-secondary/60 px-5 py-2.5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-foreground/60">Indicative range</p>
-                  <p className="text-sm font-bold text-primary-deep">₹{service.priceRange}</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-foreground/60">Nanny salary guide</p>
+                  <p className="text-sm font-bold text-primary-deep">{service.priceRange}</p>
                 </div>
               </div>
 
@@ -183,7 +175,7 @@ const Services = () => {
                 <Button variant="hero" size="lg" asChild className="group">
                   <EnquiryTrigger>
                     <ShieldCheck className="h-4 w-4" />
-                    Book Nanny in Hinjewadi
+                    Check Nanny Availability
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </EnquiryTrigger>
                 </Button>
@@ -198,7 +190,7 @@ const Services = () => {
               {/* Location chips */}
               <div className="mt-6 flex items-center gap-2 flex-wrap">
                 <MapPin className="h-4 w-4 text-primary/60 shrink-0" />
-                {["Hinjewadi", "Wakad", "Baner", "Megapolis", "Marunji"].map((area) => (
+                {["Hinjewadi", "Wakad", "Maan", "Megapolis", "Marunji"].map((area) => (
                   <span key={area} className="text-xs font-semibold text-foreground/60 after:content-['·'] after:ml-2 after:text-foreground/30 last:after:hidden">
                     {area}
                   </span>
@@ -220,19 +212,17 @@ const Services = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/50 via-transparent to-transparent" />
 
-                {/* Rating badge */}
                 <div className="absolute top-5 right-5 flex items-center gap-2 rounded-2xl border border-white/25 bg-white/90 backdrop-blur-sm px-3 py-2 shadow-sm">
-                  <Star className="h-4 w-4 fill-accent text-accent" />
+                  <Clock className="h-4 w-4 text-accent" />
                   <div>
-                    <p className="text-xs font-bold text-primary-deep leading-none">4.9 / 5</p>
-                    <p className="text-[10px] text-foreground/60">Family rating</p>
+                    <p className="text-xs font-bold text-primary-deep leading-none">6 hr min</p>
+                    <p className="text-[10px] text-foreground/60">Regular booking</p>
                   </div>
                 </div>
 
-                {/* Verified badge */}
                 <div className="absolute top-5 left-5 flex items-center gap-1.5 rounded-xl border border-primary/30 bg-primary px-3 py-1.5 shadow-sm">
                   <ShieldCheck className="h-4 w-4 text-white" />
-                  <span className="text-xs font-bold text-white">Verified</span>
+                  <span className="text-xs font-bold text-white">At home</span>
                 </div>
 
                 {/* Service label at bottom */}

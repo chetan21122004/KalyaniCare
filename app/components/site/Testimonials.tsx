@@ -1,4 +1,4 @@
-import { Quote, Star } from "lucide-react";
+import { Quote } from "lucide-react";
 
 const baby1 = "/assets/baby_imgs/1.jpg";
 const baby4 = "/assets/baby_imgs/4.jpg";
@@ -7,12 +7,12 @@ const items = [
   {
     name: "Priya S.",
     location: "Megapolis, Hinjewadi Phase 3",
-    text: "Found a warm daytime nanny through KalyaniCare within 2 days. Our toddler settled faster than we expected.",
+    text: "Found a warm daytime nanny through KalyaniCare for our Phase 3 home. The team helped us agree routines and hours before the first working day.",
   },
   {
     name: "Rahul M.",
     location: "Blue Ridge, Phase 1",
-    text: "When our babysitter became unavailable, KalyaniCare arranged replacement options quickly. Lifesaver for a working couple.",
+    text: "When our caregiver became unavailable, KalyaniCare helped us discuss replacement options based on our schedule. Clear communication throughout.",
   },
   {
     name: "Anjali K.",
@@ -41,25 +41,18 @@ const Testimonials = () => {
                 style={{ animationDuration: "8s" }}
               />
               <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-transparent to-accent/10" />
-              {/* Floating rating badge on photo */}
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-center gap-1.5 rounded-xl bg-white/90 backdrop-blur-sm py-1.5 px-2 shadow-sm">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3 w-3 fill-accent text-accent" />
-                ))}
-                <span className="text-[11px] font-bold text-primary-deep ml-1">4.9</span>
-              </div>
             </div>
           </div>
 
           <div>
             <span className="inline-block rounded-full bg-gradient-brand-soft px-3.5 md:px-4 py-1 text-[10px] md:text-xs font-bold text-primary-deep uppercase tracking-[0.18em] md:tracking-wider">
-              Real Stories
+              Family feedback
             </span>
             <h2 className="mt-3 md:mt-4 font-display text-[1.9rem] leading-tight sm:text-4xl md:text-5xl md:leading-tight font-extrabold text-primary-deep text-balance">
               What <span className="text-primary">Hinjewadi families</span> say
             </h2>
             <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-              Trusted experiences from families across Phase 1, Phase 2, and nearby communities.
+              Experiences shared with permission from families in our service area. Individual outcomes vary.
             </p>
           </div>
         </div>
@@ -72,12 +65,7 @@ const Testimonials = () => {
             >
               <div className="absolute -top-12 -right-12 h-28 w-28 md:h-32 md:w-32 rounded-full bg-gradient-brand opacity-10 md:opacity-0 md:group-hover:opacity-10 blur-2xl transition-smooth" aria-hidden />
               <Quote className="absolute top-4 right-4 md:top-6 md:right-6 h-7 w-7 md:h-9 md:w-9 text-accent/35 md:text-accent/40" />
-              <div className="flex gap-1">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 md:h-4 md:w-4 fill-accent text-accent" />
-                ))}
-              </div>
-              <p className="mt-3.5 md:mt-4 text-sm md:text-base text-foreground/80 md:text-foreground/75 leading-relaxed">
+              <p className="mt-1 text-sm md:text-base text-foreground/80 md:text-foreground/75 leading-relaxed">
                 {`\u201C${t.text}\u201D`}
               </p>
               <div className="mt-5 md:mt-6 pt-4 md:pt-5 border-t border-border flex items-center gap-3">

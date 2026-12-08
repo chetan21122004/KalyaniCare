@@ -12,25 +12,17 @@ import {
 import { EnquiryTrigger } from "@/app/components/site/EnquiryTrigger";
 import { services } from "@/lib/services";
 import { homeSection } from "@/lib/siteNav";
+import { AREAS } from "@/lib/areas";
 
 const logo = "/assets/logo_only.png";
 const logotext = "/assets/logo_text.png";
 
-const areas = [
-  { name: "Hinjewadi Phase 1", slug: "hinjewadi-phase-1" },
-  { name: "Hinjewadi Phase 2", slug: "hinjewadi-phase-2" },
-  { name: "Hinjewadi Phase 3", slug: "hinjewadi-phase-3" },
-  { name: "Megapolis", slug: "megapolis-hinjewadi" },
-  { name: "Wakad", slug: "wakad" },
-  { name: "Bhumkar Chowk", slug: "bhumkar-chowk" },
-  { name: "Baner", slug: "baner" },
-  { name: "Marunji", slug: "marunji" },
-];
+const areas = AREAS;
 
 const quickLinks: { label: string; href: string; enquiry?: boolean }[] = [
-  { label: "Babysitter & Nanny", href: homeSection("services") },
+  { label: "Babysitter & Nanny", href: "/nanny-care" },
   { label: "How It Works", href: homeSection("process") },
-  { label: "Areas", href: homeSection("areas") },
+  { label: "Areas", href: "/areas/411057" },
   { label: "About", href: homeSection("about") },
   { label: "Blog", href: "/blog" },
   { label: "Book a Nanny", href: homeSection("enquiry"), enquiry: true },
@@ -65,7 +57,7 @@ const Footer = () => {
           </div>
           <p className="text-sm leading-relaxed text-dark-muted">
             Trusted babysitter and nanny care across{" "}
-            <span className="font-semibold text-dark-foreground/90">Hinjewadi IT Park</span> and Pune west.
+            <span className="font-semibold text-dark-foreground/90">Hinjewadi IT Park</span> within PIN 411057.
           </p>
 
           {/* CTAs */}
@@ -203,8 +195,8 @@ const Footer = () => {
               </a>
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-dark-muted">
                 Trusted babysitter and nanny care across{" "}
-                <span className="font-semibold text-dark-foreground/90">Hinjewadi IT Park</span> and Pune west - verified
-                caregivers, fast matching, human support.
+                <span className="font-semibold text-dark-foreground/90">Hinjewadi IT Park</span> within PIN 411057 - verified
+                caregivers, placement support, and a real person to call.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a

@@ -19,25 +19,25 @@ function safeMetadataBaseUrl(url: string): URL {
 export const metadata: Metadata = {
   metadataBase: safeMetadataBaseUrl(siteUrl),
   title: {
-    default: "KalyaniCare Nanny Services - Babysitter & Nanny Care in Pune",
-    template: `%s | KalyaniCare Nanny Services`,
+    default: "Nanny Service in Hinjewadi, Pune | KalyaniCare",
+    template: `%s | KalyaniCare`,
   },
   description:
-    "Verified babysitter and nanny services in Pune for infants, toddlers, and after-school care across Hinjewadi, Wakad, Baner, Marunji, and nearby areas.",
+    "Looking for a nanny at home in Hinjewadi, Pune? KalyaniCare helps families arrange recurring infant and toddler care, with caregiver matching and ongoing placement support.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "KalyaniCare Nanny Services",
-    title: "KalyaniCare Nanny Services - Trusted Babysitter & Nanny Care",
+    title: "Nanny Service in Hinjewadi, Pune | KalyaniCare",
     description:
-      "Verified babysitters and nannies for child care at home across Pune west. Book trusted nanny support with KalyaniCare.",
+      "Home-based nanny placements for infants and toddlers in Hinjewadi and nearby Pune areas within PIN 411057.",
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
-    title: "KalyaniCare Nanny Services - Trusted Babysitter & Nanny Care",
+    title: "Nanny Service in Hinjewadi, Pune | KalyaniCare",
     description:
-      "Verified babysitters and nannies for child care at home across Hinjewadi, Wakad, Baner, and Pune west.",
+      "Home-based nanny placements for infants and toddlers in Hinjewadi and nearby Pune areas within PIN 411057.",
   },
   icons: {
     icon: [

@@ -24,7 +24,7 @@ const BlogSection = () => {
           </h2>
           <p className="mt-4 text-base md:text-lg text-foreground/70 leading-relaxed">
             Practical reads on verification, budgeting, and choosing babysitter or nanny support across Hinjewadi,
-            Wakad, and Pune west, so you can enquire with clarity.
+            Wakad, and Pune 411057, so you can enquire with clarity.
           </p>
         </div>
 

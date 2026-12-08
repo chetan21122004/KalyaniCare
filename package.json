@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "seo:check": "node scripts/seo-check.mjs",
+    "test:seo": "node --test scripts/seo.test.mjs",
+    "test:seo:browser": "node scripts/seo-browser.mjs",
+    "prebuild": "npm run seo:check",
     "dev": "next dev",
     "dev:webpack": "next dev --webpack",
     "build": "next build",
